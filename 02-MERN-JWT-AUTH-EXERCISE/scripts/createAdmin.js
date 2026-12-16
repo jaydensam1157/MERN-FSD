@@ -1,5 +1,4 @@
-// scripts/createAdmin.js
-// Run once from the exercise folder: node scripts/createAdmin.js
+
 require("dotenv").config();
 const mongoose = require("mongoose");
 const User = require("../model/userSchema");
@@ -13,7 +12,7 @@ const REQUIRED_VARS = [
 ];
 
 const createAdmin = async () => {
-  // 1. Make sure every required variable is present in .env
+ 
   const missing = REQUIRED_VARS.filter((key) => !process.env[key]);
   if (missing.length > 0) {
     console.error("Missing environment variables: " + missing.join(", "));
@@ -25,7 +24,7 @@ const createAdmin = async () => {
     await mongoose.connect(process.env.MONGO_URI);
     console.log("Connected to MongoDB");
 
-    // 3. Allow only one admin
+    
     const existingAdmin = await User.findOne({ role: "ADMIN" });
     if (existingAdmin) {
       console.log("An ADMIN already exists: " + existingAdmin.email);
@@ -34,8 +33,7 @@ const createAdmin = async () => {
       process.exit(0);
     }
 
-    // 4. Create the admin. save() runs the schema validation and the
-    //    pre("save") hook that hashes the password.
+   
     const admin = new User({
       name: process.env.ADMIN_NAME,
       email: process.env.ADMIN_EMAIL,

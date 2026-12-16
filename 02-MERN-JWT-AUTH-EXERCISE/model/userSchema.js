@@ -21,7 +21,7 @@ const userSchema = new mongoose.Schema(
     password: {
       type: String,
       required: [true, "Password is required"],
-      select: false, // never returned by queries unless asked with +password
+      select: false, 
       minlength: [8, "Password must be at least 8 characters"],
       validate: [
         {
@@ -54,14 +54,14 @@ const userSchema = new mongoose.Schema(
     versionKey: false,
     toJSON: {
       transform(doc, ret) {
-        delete ret.password; // never send the hash in any response
+        delete ret.password; 
         return ret;
       },
     },
   }
 );
 
-// Validation runs on the plain password first, then this hook hashes it
+
 userSchema.pre("save", async function () {
   if (!this.isModified("password")) return;
   this.password = await bcrypt.hash(this.password, 10);

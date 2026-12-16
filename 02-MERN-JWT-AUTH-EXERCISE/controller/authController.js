@@ -5,7 +5,7 @@ const cookieOptions = () => ({
   httpOnly: true,
   secure: process.env.NODE_ENV === "production",
   sameSite: "strict",
-  maxAge: 24 * 60 * 60 * 1000, // 1 day, same as JWT_EXPIRES_IN=1d
+  maxAge: 24 * 60 * 60 * 1000,
 });
 
 const register = async (req, res, next) => {
@@ -32,7 +32,7 @@ const login = async (req, res, next) => {
     res.status(200).json({
       success: true,
       message: "Login successful",
-      data: user, // token is NOT in the body
+      data: user, 
     });
   } catch (error) {
     next(error);
@@ -41,7 +41,7 @@ const login = async (req, res, next) => {
 
 const logout = (req, res, next) => {
   try {
-    // same options as login, but without maxAge (maxAge would stop the clearing)
+    
     const { maxAge, ...clearOptions } = cookieOptions();
     res.clearCookie("token", clearOptions);
     res.status(200).json({ success: true, message: "Logged out successfully" });

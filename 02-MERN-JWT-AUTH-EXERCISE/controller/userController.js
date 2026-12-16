@@ -32,7 +32,7 @@ const updateUser = async (req, res, next) => {
   try {
     const body = req.body || {};
 
-    // a USER sending the role key at all is rejected, even with the same value
+   
     if (req.user.role !== "ADMIN" && "role" in body) {
       throw new AppError(403, "Only ADMIN can change a role");
     }
